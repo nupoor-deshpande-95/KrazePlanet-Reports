@@ -19,17 +19,20 @@ An unauthenticated Reflected Cross-Site Scripting (`XSS`) vulnerability exists i
 ```
 ## POC / Steps to Reproduce
 1. Upon interacting with textboxes at `https://docs.pwnedbox.site/` it can be observed that the `js` payload is not reflected in the source code.
-    <img width="756" height="491" alt="SCR-20261123-mhpk" src="https://github.com/user-attachments/assets/3d3695dc-49e7-45e9-a781-cebe17b50dbe" />
+
+   <img width="756" height="491" alt="SCR-20261123-mhpk" src="https://github.com/user-attachments/assets/3d3695dc-49e7-45e9-a781-cebe17b50dbe" />
     <img width="756" height="491" alt="SCR-20261123-miok" src="https://github.com/user-attachments/assets/fca2b4f6-5baf-4a60-a0cd-933459f87dab" />
-2. Using `x8scan` check for other parameters which may not be readily accessible for an expanded attack surface.
+3. Using `x8scan` check for other parameters which may not be readily accessible for an expanded attack surface.
     <img width="629" height="207" alt="Screenshot 2026-11-23 at 1 25 53 AM" src="https://github.com/user-attachments/assets/eecc9e22-d7e1-4d8d-8ed0-a3e607599924" />
   - Here we identified 3 parameters, `fname`, `lname` and `q`.
 3. For the parameters found, check via automation to see if a reflected url path exists.
-  - Here we find the the hidden parameter `?q=` is reflected.
     <img width="516" height="619" alt="Screenshot 2026-11-23 at 1 26 15 AM" src="https://github.com/user-attachments/assets/0789f2c1-ab30-4030-a268-c3775342a3d1" />
+    - Here we find the the hidden parameter `?q=` is reflected.
 4. Inject the javascript in the URL to see if it is executed.
    - Here it can be seen that the `<script>` tag is being filtered.
-    <img width="756" height="491" alt="SCR-20261123-mnwz" src="https://github.com/user-attachments/assets/82a8fb41-4bea-47e8-80dd-d1ba1d70d11a" />
+
+  <img width="756" height="491" alt="SCR-20261123-mnwz" src="https://github.com/user-attachments/assets/82a8fb41-4bea-47e8-80dd-d1ba1d70d11a" />
+
 5. Verify whether filtering mechanism is case agnostic with a combination of uppercase and lowercase version of the tag.
     - For example:
       ```
