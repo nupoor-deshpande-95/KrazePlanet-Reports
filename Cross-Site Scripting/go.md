@@ -17,10 +17,11 @@ cybrnoob'"<><img/src=x onerror=alert(1)>
 ```
 ## POC / Steps to Reproduce
 1. Interact with the textboxes at `https://go.pwnedbox.site/` by inputing the preliminary escape sequence to see if the payload is reflected in the source code.
-    <img width="756" height="491" alt="SCR-20261123-tzel" src="https://github.com/user-attachments/assets/17c7c7bf-c971-4bc2-a2b6-2071ae00990a" />
+
+   <img width="756" height="491" alt="SCR-20261123-tzel" src="https://github.com/user-attachments/assets/17c7c7bf-c971-4bc2-a2b6-2071ae00990a" />
     <img width="756" height="491" alt="SCR-20261123-tzgw" src="https://github.com/user-attachments/assets/bcc874df-9250-4801-ab85-86d039867493" />
 
-2. Redirect parameter 'returnTo' was found to be reflecting as can be confirmed from the screenshots below.
+3. Redirect parameter 'returnTo' was found to be reflecting as can be confirmed from the screenshots below.
     <img width="1512" height="982" alt="SCR-20261123-twjp" src="https://github.com/user-attachments/assets/a2fbdfa6-a508-4d4d-8324-0eba9e13d87d" />
      <img width="756" height="491" alt="SCR-20261123-twng" src="https://github.com/user-attachments/assets/bd64217b-60e8-43c1-a849-4c570d5ee0b6" />
 
