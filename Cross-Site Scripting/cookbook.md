@@ -18,12 +18,13 @@ An unauthenticated Reflected Cross-Site Scripting (XSS) vulnerability exists in 
 ```
 ## POC / Steps to Reproduce
 1. Interact with the text box at `https://cookbook.pwnedbox.site/` and observe whether the input `cybrnoob'"<>` is reflected in the source.
-    <img width="756" height="491" alt="SCR-20261122-lhiq" src="https://github.com/user-attachments/assets/35cba0f9-c268-4b89-8122-91efd507445d" />
-2. Inject the javascript in the text box to see if it is executed.
+
+   <img width="756" height="491" alt="SCR-20261122-lhiq" src="https://github.com/user-attachments/assets/35cba0f9-c268-4b89-8122-91efd507445d" />
+3. Inject the javascript in the text box to see if it is executed.
    - Here it can be seen that the `<script>` tag is being filtered.
     <img width="756" height="491" alt="SCR-20261123-bvub" src="https://github.com/user-attachments/assets/294804dc-af48-441e-a820-5d670c5ac65a" />
     <img width="756" height="491" alt="SCR-20261123-bvyo" src="https://github.com/user-attachments/assets/ea236ad0-11ad-4ab9-b4ba-2cddadda0ea0" />
-3. Verify whether filtering mechanism is case agnostic with a combination of uppercase and lowercase version of the tag.
+4. Verify whether filtering mechanism is case agnostic with a combination of uppercase and lowercase version of the tag.
     - For example:
       ```
       <Script>
