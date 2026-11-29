@@ -8,14 +8,14 @@ OWASP Top 10 2025 - A05 Injection
 An unauthenticated Reflected Cross-Site Scripting (`XSS`) vulnerability exists in the tracking page at `https://tracking.pwnedbox.site/`. The search term is reflected into an inline JavaScript object as `internalSearchTerm: "<term>", numOfSearchResultsReturned: <number>` without JavaScript-context encoding. An attacker can break out of the quoted string and inject arbitrary JavaScript, such as `alert(1)`, which executes in a victim's browser.
 
 ## Vulnerable Endpoint
-`https://tracking.pwnedbox.site/?`
+`https://tracking.pwnedbox.site/`
 
 ## Payload Used
 ```
   ", internalSearchTerm: alert(1), numOfSearchResultsReturned: "  
 ```
 ## POC / Steps to Reproduce
-1. Interacting with the search box shows how the content is reflected in the source code.
+1. Interacting with the search box at `https://tracking.pwnedbox.site/` shows how the content is reflected in the source code.
   - Here it can be seen that it reflects as `internalSearchTerm" <term>, numOfSearchResultsReturned: <number>`
     <img width="960" height="540" alt="SCR-20261129-tvsd" src="https://github.com/user-attachments/assets/db4bd9e3-77ca-422d-994e-52ed39224209" />
     <img width="960" height="540" alt="SCR-20261129-tvut" src="https://github.com/user-attachments/assets/2aa205d0-35f1-4632-abee-eb7371c3e3f0" />
