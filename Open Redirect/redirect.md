@@ -15,7 +15,7 @@ An Open Redirect vulnerability exists in the redirect service at `https://redire
   /?url=evil.com
 ```
 ## POC / Steps to Reproduce
-1. Scanning the lab URL for an extended attack surface reveals the `URL` parameter.
+1. Scanning the lab URL `https://redirect.pwnedbox.site/` for an extended attack surface reveals the `URL` parameter.
     <img width="615" height="120" alt="Screenshot 2026-11-30 at 11 36 44 PM" src="https://github.com/user-attachments/assets/35456f40-5774-439f-8dcf-3b43d44242c6" />
 
 2. Pass the payload and observe the network tab.
